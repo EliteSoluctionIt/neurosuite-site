@@ -14,3 +14,18 @@ header,main,footer{position:relative;z-index:1}.header{position:sticky;top:0;bac
 .header{z-index:4;background:#0a1427fa}
 .anchor-alias{display:block;width:0;height:0;scroll-margin-top:12px}
 @media(max-width:630px){.hero h1{max-width:none;font-size:clamp(2.38rem,9.4vw,3.8rem)}.section-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.38rem}.section-links a{border-radius:8px;display:flex;align-items:center;min-height:36px;padding:.45rem .55rem}.orbit svg{max-height:200px}}
+
+/* Original local sky on one fixed layer; decorative SVG remains a no-JS fallback. */
+#ns-sky{position:fixed;inset:0;display:block;width:100%;height:100vh;height:100lvh;pointer-events:none;z-index:0;opacity:0}
+.ns-sky-active #ns-sky{opacity:.93}
+.ns-sky-active .sky{background-image:none}
+.ns-sky-button{position:fixed;z-index:20;right:max(5px,env(safe-area-inset-right));bottom:max(5px,env(safe-area-inset-bottom));display:grid;place-items:center;min-height:44px;min-width:44px;padding:0;border:0;border-radius:50%;background:transparent;color:#e3efff45;cursor:pointer;font:16px/1 system-ui;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.ns-sky-button:hover,.ns-sky-button:focus-visible{color:#e3efff;outline:1px solid #e3efff90;outline-offset:-6px}
+.ns-sky-button[hidden]{display:none}
+.ns-sky-locate{right:calc(max(5px,env(safe-area-inset-right)) + 46px)}
+.ns-secret-planetarium body>:is(header,main,footer,.skip){visibility:hidden!important;pointer-events:none!important}
+.ns-secret-planetarium #ns-sky{opacity:1}
+.ns-secret-planetarium .ns-sky-button{color:#e3efff78}
+.founder-profile{max-width:76ch;padding:clamp(20px,4vw,48px);border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+.founder-profile .intro{margin-bottom:.8rem}
+.use-case{color:#c6eee9}
