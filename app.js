@@ -1467,7 +1467,7 @@ const NeuroPlanetarium = (() => {
     ];
     const subject = encodeURIComponent('Contatto operativo - neurosuite.dev');
     const body = encodeURIComponent(lines.join('\n'));
-    window.location.href = 'mailto:alessandro@neurosuite.dev?subject=' + subject + '&body=' + body;
+    window.location.href = 'mailto:info@neurosuite.dev?subject=' + subject + '&body=' + body;
   });
 })();
 
