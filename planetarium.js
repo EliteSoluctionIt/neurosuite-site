@@ -829,7 +829,7 @@ const NeuroPlanetarium = (() => {
   toggle.id = 'ns-secret-planetarium-toggle';
   toggle.className = 'ns-sky-button';
   toggle.textContent = '✦';
-  toggle.setAttribute('aria-label', it ? 'Stella: un tocco per vedere il cielo' : 'Star: tap once to see the sky');
+  toggle.setAttribute('aria-label', it ? 'Stella' : 'Star');
   toggle.setAttribute('aria-pressed', 'false');
   const locate = document.createElement('button');
   locate.type = 'button';
@@ -841,7 +841,7 @@ const NeuroPlanetarium = (() => {
   document.body.append(locate, toggle);
 
   let width = 0, height = 0, frame = 0, last = -Infinity, timer, resizeTimer;
-  let taps = 0, lastTap = -Infinity, solo = false;
+  let taps = 0, firstTap = -Infinity, solo = false;
   function draw(time) {
     if (!width || !height || document.hidden) return;
     const sky = NeuroPlanetarium.state(time);
@@ -883,11 +883,15 @@ const NeuroPlanetarium = (() => {
     locate.hidden = !solo || !navigator.geolocation;
     toggle.setAttribute('aria-pressed', String(solo));
     toggle.setAttribute('aria-label', solo
-      ? (it ? 'Chiudi il planetario: un tocco oppure Escape' : 'Close the planetarium: tap once or press Escape')
-      : (it ? 'Stella: un tocco per vedere il cielo' : 'Star: tap once to see the sky'));
+      ? (it ? 'Planetario' : 'Planetarium')
+      : (it ? 'Stella' : 'Star'));
     refresh();
   }
-  toggle.addEventListener('click', () => setSolo(!solo));
+  toggle.addEventListener('click', () => {
+    const now = performance.now();
+    if (!taps || now - firstTap > 2000) { firstTap = now; taps = 0; }
+    if (++taps === 3) { taps = 0; firstTap = -Infinity; setSolo(!solo); }
+  });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && solo) { setSolo(false); toggle.focus({preventScroll:true}); }
   });
