@@ -65,3 +65,19 @@ header,main,footer{position:relative;z-index:1}.header{position:sticky;top:0;bac
 .founder-portrait{margin:0;justify-self:end;width:100%;max-width:270px;overflow:hidden;border:1px solid #456080a3;border-radius:16px;background:#0b1c31}
 .founder-portrait img{display:block;width:100%;height:auto;aspect-ratio:4/5}
 @media(max-width:700px){.founder-profile.founder-with-portrait{grid-template-columns:1fr}.founder-portrait{justify-self:start;max-width:min(100%,240px)}}
+
+.clinical-block h2{max-width:22ch;text-wrap:balance}
+.signal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.4vw,25px);margin-top:1.55rem}
+.signal-card,.signal-research,.signal-sharing{min-width:0;padding:clamp(19px,3vw,34px);border:1px solid #45608091;border-radius:20px;background:#0a1a2de5}
+.signal-card h3,.signal-research h3,.signal-sharing h3{margin:.45rem 0 .75rem;font-size:clamp(1.35rem,3vw,2.2rem)}
+.signal-example{color:#d9eeeb}
+.signal-sources,.signal-note{font-size:.9rem;line-height:1.55}
+.signal-sources a,.signal-note a{color:#a8e8de;text-underline-offset:.2em}
+.signal-research,.signal-sharing,.clinical-block>.signal-note{margin-top:1rem}
+.signal-studies{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.15rem;margin:1.05rem 0}
+.signal-studies h4{margin:0 0 .45rem;font-size:1.12rem}
+.signal-sharing ol{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));list-style:none;padding:0;gap:1rem;margin:1rem 0 0}
+.signal-sharing li{border-top:1px solid #4560809c;padding-top:.85rem}
+.signal-sharing li span{display:block;color:var(--aqua);font-size:.77rem;letter-spacing:.1em;margin-bottom:.3rem}
+.signal-sharing li b{display:block;margin-bottom:.35rem}
+@media(max-width:700px){.signal-grid,.signal-studies,.signal-sharing ol{grid-template-columns:1fr}}
