@@ -415,7 +415,7 @@ const NeuroPlanetarium = (() => {
 
   function project(ra, dec, current, centerX, centerY, radiusX, radiusY) {
     return projectHorizontal(
-      horizontal(ra, dec, current.latitude, current.lst),
+      (() => { const p = horizontal(ra, dec, current.latitude, current.lst); return {...p, azimuth: p.azimuth + (current.viewRotation || 0)}; })(),
       centerX, centerY, radiusX, radiusY
     );
   }
@@ -846,6 +846,8 @@ const NeuroPlanetarium = (() => {
     if (!width || !height || document.hidden) return;
     const sky = NeuroPlanetarium.state(time);
     sky.hideLabels = solo;
+    // Rotate the viewing orientation, not the astronomical clock.
+    sky.viewRotation = time * Math.PI * 2 / 180000;
     ctx.fillStyle = "#071123";
     ctx.fillRect(0, 0, width, height);
     NeuroPlanetarium.drawGrid(ctx, width, 0, height, sky, false);
