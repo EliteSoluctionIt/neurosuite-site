@@ -54,3 +54,14 @@ header,main,footer{position:relative;z-index:1}.header{position:sticky;top:0;bac
 .case-steps li{padding:.95rem .15rem;border-bottom:1px solid #45608088}
 .case-steps span{padding-inline:.25rem .4rem}
 @media(max-width:700px){.path-grid,.case-feature{grid-template-columns:1fr}.path-rail{grid-template-columns:1fr}.path-rail li+li{border-inline-start:0;border-top:1px solid #45608088}.case-steps li{padding-block:.8rem}}
+
+.founder-letter{padding:clamp(22px,6.1vw,68px);border:1px solid #466185a8;border-radius:26px;background:radial-gradient(ellipse at 93% 4%,#23466d70,transparent 58%),#0a1a2de8}
+.founder-letter h2{max-width:22ch;text-wrap:balance}
+.letter-copy{margin-top:1.28rem}
+.letter-copy p{font-size:clamp(1rem,1.3vw,1.18rem);line-height:1.72;max-width:68ch}
+.letter-copy p+p{margin-top:1em}
+.letter-copy p:last-child{color:#ddf6f2;font-weight:690}
+.founder-profile.founder-with-portrait{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,270px);align-items:center;gap:clamp(20px,4vw,48px);max-width:none}
+.founder-portrait{margin:0;justify-self:end;width:100%;max-width:270px;overflow:hidden;border:1px solid #456080a3;border-radius:16px;background:#0b1c31}
+.founder-portrait img{display:block;width:100%;height:auto;aspect-ratio:4/5}
+@media(max-width:700px){.founder-profile.founder-with-portrait{grid-template-columns:1fr}.founder-portrait{justify-self:start;max-width:min(100%,240px)}}
