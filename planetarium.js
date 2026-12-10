@@ -2,6 +2,7 @@
 // The sky is calculated locally; the daytime sequence is a simulated replay.
 const NeuroPlanetarium = (() => {
   const cycleMs = 180000;
+  const reducedStarMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const dayMs = 86400000;
   const minuteMs = 60000;
   const civilTwilight = -6;
