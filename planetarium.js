@@ -574,7 +574,7 @@ const NeuroPlanetarium = (() => {
     ctx.restore();
   }
 
-  function drawGalaxy(ctx, object, point, night, width) {
+  function drawGalaxy(ctx, object, point, night, width, current) {
     const visibility = smoothstep(.48, .9, night) * point.alpha;
     const alpha = visibility * object.intensity;
     if (alpha < .008) return;
@@ -698,7 +698,7 @@ const NeuroPlanetarium = (() => {
     ctx.globalCompositeOperation = 'screen';
     for (const object of deepSkyObjects) {
       const point = project(object.ra, object.dec, current, centerX, centerY, radiusX, radiusY);
-      if (point) drawGalaxy(ctx, object, point, night, width);
+      if (point) drawGalaxy(ctx, object, point, night, width, current);
     }
 
     const faintBudget = width < 620 ? 340 : faintStars.length;
