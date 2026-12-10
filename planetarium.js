@@ -471,7 +471,7 @@ const NeuroPlanetarium = (() => {
   }
 
   function starScintillation(current, altitude, seed, magnitude) {
-    if (reducedStarMotion.matches) return 1;
+    if (reducedStarMotion.matches && !document.documentElement.classList.contains('ns-secret-planetarium')) return 1;
     const horizon = 1 - smoothstep(7, 58, altitude);
     const brightness = 1 - clamp((magnitude + 1.5) / 7.5, 0, 1);
     const amplitude = .018 + horizon * .062 + brightness * .018;
@@ -829,7 +829,7 @@ const NeuroPlanetarium = (() => {
   toggle.id = 'ns-secret-planetarium-toggle';
   toggle.className = 'ns-sky-button';
   toggle.textContent = '✦';
-  toggle.setAttribute('aria-label', it ? 'Stella: tre tocchi per vedere il cielo' : 'Star: tap three times to see the sky');
+  toggle.setAttribute('aria-label', it ? 'Stella: un tocco per vedere il cielo' : 'Star: tap once to see the sky');
   toggle.setAttribute('aria-pressed', 'false');
   const locate = document.createElement('button');
   locate.type = 'button';
@@ -865,7 +865,7 @@ const NeuroPlanetarium = (() => {
   }
   function loop(time) {
     frame = 0;
-    if (document.hidden || reduced.matches) return;
+    if (document.hidden || (reduced.matches && !solo)) return;
     if (time - last >= (width < 620 ? 75 : 50)) { draw(time); last = time; }
     frame = requestAnimationFrame(loop);
   }
@@ -873,7 +873,7 @@ const NeuroPlanetarium = (() => {
     cancelAnimationFrame(frame); frame = 0; clearInterval(timer);
     if (document.hidden) return;
     size();
-    if (reduced.matches) timer = setInterval(() => draw(performance.now()), 60000);
+    if (reduced.matches && !solo) timer = setInterval(() => draw(performance.now()), 60000);
     else frame = requestAnimationFrame(loop);
   }
   function setSolo(active) {
@@ -883,16 +883,11 @@ const NeuroPlanetarium = (() => {
     locate.hidden = !solo || !navigator.geolocation;
     toggle.setAttribute('aria-pressed', String(solo));
     toggle.setAttribute('aria-label', solo
-      ? (it ? 'Chiudi il planetario: tre tocchi oppure Escape' : 'Close the planetarium: tap three times or press Escape')
-      : (it ? 'Stella: tre tocchi per vedere il cielo' : 'Star: tap three times to see the sky'));
-    draw(performance.now());
+      ? (it ? 'Chiudi il planetario: un tocco oppure Escape' : 'Close the planetarium: tap once or press Escape')
+      : (it ? 'Stella: un tocco per vedere il cielo' : 'Star: tap once to see the sky'));
+    refresh();
   }
-  toggle.addEventListener('click', () => {
-    const now = performance.now();
-    taps = now - lastTap < 850 ? taps + 1 : 1;
-    lastTap = now;
-    if (taps === 3) { taps = 0; setSolo(!solo); }
-  });
+  toggle.addEventListener('click', () => setSolo(!solo));
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && solo) { setSolo(false); toggle.focus({preventScroll:true}); }
   });
