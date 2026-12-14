@@ -61,3 +61,21 @@ h1,h2,h3{font-weight:650;letter-spacing:-.035em}
 .primary,.secondary{padding:.85rem 1.25rem;border-radius:6px;font-size:.94rem}
 .section-links a{border-radius:6px;padding:.65rem .85rem}
 @media(max-width:630px){body{font-size:16px}.block{padding-top:64px}.grid,.module-grid,.lanes{gap:14px}.module-grid{grid-template-columns:1fr}.card,.module,.lane{padding:22px}.hero .lede{font-size:1rem}.hero-stats div{padding:1rem}.block .intro{margin-bottom:1.5rem}}
+
+/* Landing composition: no changes to astronomical layers or planetarium. */
+.hero{min-height: min(760px,85svh);gap:clamp(24px,5vw,76px);grid-template-columns:1.15fr .85fr}
+.hero-copy{position:relative;min-width:0}
+.hero-copy .eyebrow{display:flex;align-items:center;gap:12px;font-size:.68rem;letter-spacing:.17em;margin-bottom:clamp(20px,4vw,40px);color:#e5d4ac}
+.hero-copy .eyebrow:before{content:"";width:24px;height:1px;background:var(--gold);flex:none}
+.hero h1{font-size:clamp(3rem,6.8vw,6.2rem);line-height:1.01;font-weight:650;letter-spacing:-.065em;max-width:12ch;text-wrap:initial}
+.hero h1 span{color:#a1ffeb;margin-top:.13em}
+.hero-tagline{margin-top:clamp(22px,3vw,36px);color:#f4f8ff;font-size:clamp(1rem,1.8vw,1.4rem);font-weight:600;letter-spacing:-.025em}
+.hero .lede{font-size:clamp(1rem,1.6vw,1.15rem);line-height:1.65;max-width:42ch;margin-top:.65rem}
+.hero .actions{margin-top:1.7rem;gap:12px}
+.hero .primary{background:#a1ffeb;color:#092139;border:1px solid #a1ffeb;box-shadow:0 6px 30px #85f3df22}
+.hero .secondary{background:transparent;border-color:#a6b9d36b}
+.hero-context{border-top:1px solid #a6b9d344;padding-block:clamp(24px,4vw,50px)}
+.hero-context-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+.hero-context-grid p{margin:0;font-size:1rem;line-height:1.75}
+@media(max-width:850px){.hero{grid-template-columns:1fr .75fr;min-height:0}}
+@media(max-width:630px){.hero{grid-template-columns:1fr;gap:24px;padding-block:34px 26px}.hero-copy .eyebrow{margin-bottom:20px;font-size:.62rem;letter-spacing:.12em}.hero h1{font-size:clamp(2.65rem,10.5vw,4.2rem);max-width:14ch}.hero-tagline{margin-top:22px;font-size:1.03rem}.hero .lede{font-size:1rem;line-height:1.55}.hero .actions{margin-top:20px;gap:8px}.hero .actions a{font-size:.82rem;padding:.65rem .8rem}.hero-context-grid{grid-template-columns:1fr;gap:16px}.hero-context-grid p{font-size:.95rem}}
