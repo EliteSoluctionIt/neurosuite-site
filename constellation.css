@@ -29,3 +29,35 @@ header,main,footer{position:relative;z-index:1}.header{position:sticky;top:0;bac
 .founder-profile{max-width:76ch;padding:clamp(20px,4vw,48px);border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
 .founder-profile .intro{margin-bottom:.8rem}
 .use-case{color:#c6eee9}
+
+/* Editorial design system — content only; sky and planetarium untouched. */
+body{font-weight:400;font-size:17px;line-height:1.75}
+h1,h2,h3{font-weight:650;letter-spacing:-.035em}
+.hero h1{font-weight:720;letter-spacing:-.055em}
+.hero .lede{font-weight:400;line-height:1.7;color:#d4dfef}
+.hero .lede+.lede{margin-top:.7rem}
+.block{padding-top:clamp(64px,9vw,120px)}
+.block h2{font-size:clamp(2rem,4vw,3.5rem);line-height:1.12;max-width:25ch}
+.block .intro{max-width:68ch;line-height:1.75;margin-block:1.15rem 2rem;color:#d4dfef}
+.eyebrow,.label{font-weight:650;letter-spacing:.15em;font-size:.72rem}
+.grid,.module-grid,.lanes{gap:20px}
+.card,.module,.lane{border-radius:12px;border-color:#7899bf42;background:linear-gradient(145deg,#10243be8,#0a172bd9);box-shadow:0 12px 36px #02091640}
+.card{padding:clamp(22px,3vw,36px);border-top:2px solid #85f3df80}
+.card h3{font-size:clamp(1.45rem,2.4vw,2rem);line-height:1.2;margin:.8rem 0 1rem}
+.card p,.module p,.lane p{font-size:1rem;line-height:1.7;color:#cbd8e9}
+.card p+p{margin-top:1rem}
+.card .use-case{margin-top:1.4rem;padding:1rem 1.15rem;border-left:2px solid var(--aqua);background:#85f3df0b;color:#d5f5ee}
+.card .ns-detail{margin-top:1.5rem;padding-top:1rem}
+.card .ns-detail summary{font-size:.92rem;letter-spacing:.015em}
+.card .ns-detail h4{font-size:1.05rem;margin-top:1.5rem;color:#f3f7ff}
+.module,.lane{padding:clamp(18px,2.5vw,28px)}
+.module h3,.lane h3{font-size:1.35rem;line-height:1.25;margin:.6rem 0 .75rem}
+#manifesto .founder-profile{max-width:100%;padding:clamp(28px,6vw,80px);border-radius:12px;border-left:3px solid var(--gold);background:linear-gradient(115deg,#10243be8,#0a172bc9)}
+#manifesto .founder-profile p{max-width:65ch;font-size:clamp(1.06rem,1.7vw,1.22rem);line-height:1.85}
+#manifesto .founder-profile h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.035em;margin-bottom:1.5rem}
+#manifesto .founder-profile p:last-child{margin-top:2rem;color:var(--gold)}
+.hero-stats{border-radius:12px;background:#0b1c31d9}
+.hero-stats div{padding:1.4rem}
+.primary,.secondary{padding:.85rem 1.25rem;border-radius:6px;font-size:.94rem}
+.section-links a{border-radius:6px;padding:.65rem .85rem}
+@media(max-width:630px){body{font-size:16px}.block{padding-top:64px}.grid,.module-grid,.lanes{gap:14px}.module-grid{grid-template-columns:1fr}.card,.module,.lane{padding:22px}.hero .lede{font-size:1rem}.hero-stats div{padding:1rem}.block .intro{margin-bottom:1.5rem}}
