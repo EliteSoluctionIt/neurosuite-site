@@ -79,3 +79,6 @@ h1,h2,h3{font-weight:650;letter-spacing:-.035em}
 .hero-context-grid p{margin:0;font-size:1rem;line-height:1.75}
 @media(max-width:850px){.hero{grid-template-columns:1fr .75fr;min-height:0}}
 @media(max-width:630px){.hero{grid-template-columns:1fr;gap:24px;padding-block:34px 26px}.hero-copy .eyebrow{margin-bottom:20px;font-size:.62rem;letter-spacing:.12em}.hero h1{font-size:clamp(2.65rem,10.5vw,4.2rem);max-width:14ch}.hero-tagline{margin-top:22px;font-size:1.03rem}.hero .lede{font-size:1rem;line-height:1.55}.hero .actions{margin-top:20px;gap:8px}.hero .actions a{font-size:.82rem;padding:.65rem .8rem}.hero-context-grid{grid-template-columns:1fr;gap:16px}.hero-context-grid p{font-size:.95rem}}
+
+@media (min-width:760px){#accesso .module-grid:has(#investor-relations){grid-template-columns:repeat(2,minmax(0,1fr))}}
+#investor-relations{border-color:var(--aqua)}
