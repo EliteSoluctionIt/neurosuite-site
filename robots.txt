@@ -4,7 +4,9 @@ User-agent: *
 Allow: /
 Disallow: /investors
 Disallow: /presentazione-riservata
-Disallow: /p
+Disallow: /p$
+Disallow: /p/
+Disallow: /p?
 
 User-agent: GPTBot
 User-agent: OAI-SearchBot
